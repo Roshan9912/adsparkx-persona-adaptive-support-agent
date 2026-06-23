@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "env": {
+    "NEXT_PUBLIC_API_URL": "@api_url"
+  },
+  "envs": {
+    "production": {
+      "NEXT_PUBLIC_API_URL": "https://your-backend-url.onrender.com/api"
+    },
+    "preview": {
+      "NEXT_PUBLIC_API_URL": "https://your-backend-staging-url.onrender.com/api"
+    }
+  }
+}

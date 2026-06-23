@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-travel-planner-backend
+    env: node
+    plan: free
+    runtime: node-18
+    branch: main
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        scope: build
+        sync: false
+      - key: JWT_SECRET
+        scope: build
+        sync: false
+      - key: GEMINI_API_KEY
+        scope: build
+        sync: false
+      - key: NODE_ENV
+        value: production
+    staticSite:
+      sourcePath: ./public
+      routes:
+        - path: /*
+          destination: /index.html
